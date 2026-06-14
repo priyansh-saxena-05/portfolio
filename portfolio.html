@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyansh Saxena — Backend &amp; Distributed Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1117;
+    --bg-panel:#161B22;
+    --bg-panel-2:#1C2330;
+    --line:#2A313D;
+    --text:#F0F3F6;
+    --muted:#8B949E;
+    --accent:#58A6FF;
+    --ok:#3FB950;
+    --warn:#D29922;
+    --mono:'IBM Plex Mono', monospace;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --maxw:1080px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* ---------- status bar (signature) ---------- */
+  .statusbar{
+    border-bottom:1px solid var(--line);
+    background:rgba(13,17,23,0.85);
+    backdrop-filter:blur(8px);
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .statusbar-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+  .statusbar-left{display:flex;align-items:center;gap:10px;}
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--ok);
+    box-shadow:0 0 0 0 rgba(63,185,80,0.6);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(63,185,80,0.5);}
+    70%{box-shadow:0 0 0 8px rgba(63,185,80,0);}
+    100%{box-shadow:0 0 0 0 rgba(63,185,80,0);}
+  }
+  .statusbar-name{color:var(--text);font-weight:500;}
+  .statusbar-nav{display:flex;gap:24px;}
+  .statusbar-nav a{color:var(--muted);transition:color .15s ease;}
+  .statusbar-nav a:hover{color:var(--accent);}
+  @media (max-width:640px){
+    .statusbar-nav{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:120px 0 90px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:-200px;right:-200px;
+    width:500px;height:500px;
+    background:radial-gradient(circle, rgba(88,166,255,0.10), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--accent);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    display:inline-block;
+    width:28px;height:1px;
+    background:var(--accent);
+  }
+  h1{
+    font-family:var(--display);
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    max-width:14ch;
+  }
+  h1 .accent{color:var(--accent);}
+  .hero-sub{
+    margin-top:28px;
+    font-size:1.08rem;
+    color:var(--muted);
+    max-width:54ch;
+  }
+  .hero-actions{
+    margin-top:40px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    padding:13px 22px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    transition:all .15s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#0D1117;
+    border-color:var(--accent);
+    font-weight:600;
+  }
+  .btn-primary:hover{background:#7cb8ff;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  .hero-meta{
+    margin-top:56px;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--muted);
+    display:flex;
+    gap:32px;
+    flex-wrap:wrap;
+  }
+  .hero-meta span{color:var(--text);}
+
+  /* ---------- section base ---------- */
+  section{padding:80px 0;border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:48px;}
+  .section-label{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-family:var(--display);
+    font-size:clamp(1.6rem, 3vw, 2.2rem);
+    font-weight:600;
+  }
+
+  /* ---------- metrics (signature stat cards) ---------- */
+  .metrics-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .metric-card{
+    background:var(--bg-panel);
+    padding:28px 24px;
+    position:relative;
+  }
+  .metric-card::after{
+    content:'';
+    position:absolute;
+    top:0;left:0;
+    width:3px;height:0;
+    background:var(--accent);
+    transition:height .4s ease;
+  }
+  .metric-card:hover::after{height:100%;}
+  .metric-value{
+    font-family:var(--display);
+    font-size:2.1rem;
+    font-weight:700;
+    color:var(--text);
+    line-height:1.1;
+  }
+  .metric-value .unit{font-size:1.1rem;color:var(--accent);}
+  .metric-label{
+    margin-top:8px;
+    font-family:var(--mono);
+    font-size:0.74rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  @media (max-width:760px){
+    .metrics-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ---------- experience timeline / deploy log ---------- */
+  .deploy-log{
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .deploy-entry{
+    border-bottom:1px solid var(--line);
+    padding:32px;
+    background:var(--bg-panel);
+    transition:background .2s ease;
+  }
+  .deploy-entry:last-child{border-bottom:none;}
+  .deploy-entry:hover{background:var(--bg-panel-2);}
+  .deploy-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .deploy-role{
+    font-family:var(--display);
+    font-size:1.35rem;
+    font-weight:600;
+  }
+  .deploy-role .company{color:var(--accent);}
+  .deploy-date{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .deploy-body{
+    margin-top:16px;
+    color:var(--muted);
+    font-size:0.96rem;
+  }
+  .deploy-body li{
+    list-style:none;
+    padding-left:20px;
+    position:relative;
+    margin-bottom:10px;
+  }
+  .deploy-body li::before{
+    content:'→';
+    position:absolute;
+    left:0;
+    color:var(--accent);
+    font-family:var(--mono);
+  }
+  .deploy-body li:last-child{margin-bottom:0;}
+
+  /* ---------- stack ---------- */
+  .stack-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .stack-group{
+    background:var(--bg-panel);
+    padding:24px;
+  }
+  .stack-group-title{
+    font-family:var(--mono);
+    font-size:0.74rem;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:14px;
+  }
+  .stack-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    border-radius:5px;
+    color:var(--text);
+  }
+
+  /* ---------- education / certs ---------- */
+  .two-col{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .panel{background:var(--bg-panel);padding:32px;}
+  .edu-school{
+    font-family:var(--display);
+    font-size:1.2rem;
+    font-weight:600;
+  }
+  .edu-detail{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:0.92rem;
+  }
+  .cgpa{
+    margin-top:18px;
+    font-family:var(--mono);
+    font-size:0.82rem;
+    color:var(--ok);
+  }
+  .cert-list{list-style:none;}
+  .cert-list li{
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.9rem;
+    color:var(--muted);
+    display:flex;
+    gap:10px;
+  }
+  .cert-list li:last-child{border-bottom:none;}
+  .cert-list li::before{
+    content:'✓';
+    color:var(--ok);
+    font-family:var(--mono);
+    flex-shrink:0;
+  }
+  .cert-list li .name{color:var(--text);}
+  @media (max-width:760px){
+    .two-col{grid-template-columns:1fr;}
+  }
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    text-align:center;
+    padding:90px 0;
+  }
+  .contact .section-title{font-size:clamp(1.8rem,4vw,2.8rem);}
+  .contact-sub{
+    color:var(--muted);
+    max-width:48ch;
+    margin:18px auto 36px;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  footer{
+    padding:32px 0;
+    font-family:var(--mono);
+    font-size:0.74rem;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  footer .blink{
+    animation:blink 1.6s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="statusbar-inner">
+    <div class="statusbar-left">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="statusbar-name">priyansh.saxena</span>
+      <span>· status: open to work</span>
+    </div>
+    <nav class="statusbar-nav">
+      <a href="#experience">experience</a>
+      <a href="#stack">stack</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">backend &amp; distributed systems</div>
+  <h1>Building systems that don't go down at <span class="accent">3am.</span></h1>
+  <p class="hero-sub">
+    Software engineer with 4+ years shipping high-throughput microservices across fintech, insurtech,
+    and e-commerce — dynamic pricing engines, real-time review pipelines, and infrastructure that holds
+    up under real production load.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#experience">View experience log</a>
+    <a class="btn btn-ghost" href="mailto:saxena.priyansh05@gmail.com">Get in touch</a>
+  </div>
+  <div class="hero-meta">
+    <div>location <span>Gurugram, Haryana</span></div>
+    <div>current role <span>Software Engineer, Nykaa</span></div>
+    <div>education <span>B.Tech CSE, CGPA 8.44</span></div>
+  </div>
+</header>
+
+<section class="wrap" aria-label="impact metrics">
+  <div class="section-head">
+    <div class="section-label">// impact, in numbers</div>
+    <h2 class="section-title">What the systems actually moved</h2>
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-value">1M<span class="unit">+</span></div>
+      <div class="metric-label">SKUs on pricing platform</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">60<span class="unit">%</span></div>
+      <div class="metric-label">P99 latency improvement</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">₹10<span class="unit">cr+</span></div>
+      <div class="metric-label">Incremental revenue from recs</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">5<span class="unit">+</span></div>
+      <div class="metric-label">Bank &amp; insurer integrations</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="experience">
+  <div class="section-head">
+    <div class="section-label">// deploy log</div>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="deploy-log">
+
+    <article class="deploy-entry">
+      <div class="deploy-head">
+        <div class="deploy-role">Software Engineer — <span class="company">Nykaa</span></div>
+        <div class="deploy-date">Feb 2025 – Present</div>
+      </div>
+      <ul class="deploy-body">
+        <li>Own and maintain the pricing platform serving 1M+ SKUs — a dynamic pricing engine with multi-level discounts, seller budgets, category-specific rules, and real-time configuration updates.</li>
+        <li>Architected an end-to-end sentiment analysis system with AI-generated review summaries using Claude Sonnet 3.5, turning unstructured reviews into structured signals for ranking, filtering, and recommendations.</li>
+        <li>Led the re-architecture of the Ratings &amp; Reviews platform, redesigning storage, retrieval, and aggregation to handle high-traffic read/write workloads.</li>
+        <li>Built a Beauty Portfolio Recommendation Platform that personalized product suggestions, contributing ₹10cr+ in incremental revenue.</li>
+      </ul>
+    </article>
+
+    <article class="deploy-entry">
+      <div class="deploy-head">
+        <div class="deploy-role">Software Engineer — <span class="company">Zopper</span></div>
+        <div class="deploy-date">Jun 2024 – Feb 2025</div>
+      </div>
+      <ul class="deploy-body">
+        <li>Designed and deployed microservices-based insurance distribution systems integrated with 5 major banking partners — Equitas, Indian Bank, RBL Bank, Bank of Baroda, and Bank of Maharashtra.</li>
+        <li>Engineered end-to-end insurance workflow orchestration across bank–insurer ecosystems, integrating APIs for Tata, New India, and National Insurance.</li>
+        <li>Optimized a high-load core service for a 60% performance gain, significantly reducing P99 API latency.</li>
+        <li>Implemented secure data handling and access control for sensitive financial and customer data in line with regulatory requirements.</li>
+      </ul>
+    </article>
+
+    <article class="deploy-entry">
+      <div class="deploy-head">
+        <div class="deploy-role">Software Engineer — <span class="company">Paytm</span></div>
+        <div class="deploy-date">Jan 2022 – Jun 2024 · incl. internship Jan–Jul 2022</div>
+      </div>
+      <ul class="deploy-body">
+        <li>Designed and shipped scalable RESTful APIs (Flask/Django + SQL) handling high-throughput production traffic; deployed Redis clusters that cut DB load and improved response times.</li>
+        <li>Managed AWS infrastructure (EC2, EBS, Auto Scaling Groups) via boto3, improving availability and reducing operational overhead and infrastructure costs.</li>
+        <li>Built a Role-Based Access Control (RBAC) system with granular permissions, securing internal tools and sensitive data access org-wide.</li>
+        <li>Developed automation pipelines using Azure AI APIs and contributed to PocketUrMoney's backend reliability and architecture.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap" id="stack">
+  <div class="section-head">
+    <div class="section-label">// tech stack</div>
+    <h2 class="section-title">Tools of the trade</h2>
+  </div>
+  <div class="stack-grid">
+    <div class="stack-group">
+      <div class="stack-group-title">Languages</div>
+      <div class="stack-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">C</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <div class="stack-group-title">Frameworks</div>
+      <div class="stack-tags">
+        <span class="tag">Flask</span>
+        <span class="tag">Django</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Spring Boot</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <div class="stack-group-title">Cloud &amp; Infra</div>
+      <div class="stack-tags">
+        <span class="tag">AWS EC2</span>
+        <span class="tag">EBS</span>
+        <span class="tag">ASG</span>
+        <span class="tag">ECS</span>
+        <span class="tag">Azure AI</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <div class="stack-group-title">Databases</div>
+      <div class="stack-tags">
+        <span class="tag">SQL</span>
+        <span class="tag">DynamoDB</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Redis</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <div class="stack-group-title">Tools &amp; Other</div>
+      <div class="stack-tags">
+        <span class="tag">Celery</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Git</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Kong</span>
+        <span class="tag">Akamai</span>
+        <span class="tag">Claude / GPT APIs</span>
+        <span class="tag">RBAC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="education">
+  <div class="section-head">
+    <div class="section-label">// education &amp; certifications</div>
+    <h2 class="section-title">Background</h2>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="edu-school">B.Tech, Computer Science &amp; Engineering</div>
+      <div class="edu-detail">JSS Academy of Technical Education, Noida<br>2018 – 2022</div>
+      <div class="cgpa">cgpa: 8.44 / 10</div>
+      <div class="edu-detail" style="margin-top:28px;">
+        <strong style="color:var(--text);">Recognition</strong><br>
+        Micro1 Certified Developer · Rising Star at Paytm
+      </div>
+    </div>
+    <div class="panel">
+      <ul class="cert-list">
+        <li><span class="name">Data Analysis with Python</span></li>
+        <li><span class="name">Scientific Computing with Python</span></li>
+        <li><span class="name">HackerRank Java (Basic)</span></li>
+        <li><span class="name">HackerRank Problem Solving (Basic)</span></li>
+        <li><span class="name">Coursera Certificate</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact" style="border-bottom:none;">
+  <div class="section-label" style="justify-content:center;display:flex;">// get in touch</div>
+  <h2 class="section-title">Let's build something that scales.</h2>
+  <p class="contact-sub">
+    Open to backend and distributed systems roles. Reach out by email, or find the rest
+    of the build log on GitHub and LeetCode.
+  </p>
+  <div class="contact-links">
+    <a class="btn btn-primary" href="mailto:saxena.priyansh05@gmail.com">saxena.priyansh05@gmail.com</a>
+    <a class="btn btn-ghost" href="tel:+918279217976">+91 82792 17976</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>priyansh saxena <span class="blink">_</span></div>
+  <div>gurugram, haryana, in · built with care</div>
+</footer>
+
+</body>
+</html>
